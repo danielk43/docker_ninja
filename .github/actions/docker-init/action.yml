@@ -32,7 +32,7 @@ runs:
     # Docker Login
     - name: Log into registry
       if: inputs.operation == 'login' && github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/pull') && github.actor != 'dependabot[bot]'
-      uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121
+      uses: docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee
       with:
         registry: docker.io
         username: ${{ inputs.dockerhub_username }}
